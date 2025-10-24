@@ -18,6 +18,7 @@ export const addProduct = async (req, res) => {
       description,
       image,
       seller: userId,
+      status: "Available",
     });
 
     const savedProduct = await newProduct.save();
@@ -42,7 +43,7 @@ export const getAllProducts = async (req, res) => {
 
 export const getFilteredProducts = async (req, res) => {
   const { search, category } = req.query;
-  let filter = {};
+  let filter = { status: "Available" };
 
   if (search) {
     const regex = new RegExp(search, "i");
@@ -57,7 +58,10 @@ export const getFilteredProducts = async (req, res) => {
   console.log("Filtering with:", filter);
 
   try {
-    const products = await Product.find(filter);
+    const products = await Product.find({
+      ...filter,
+      status: "Available",
+    });
     res.status(200).json(products);
   } catch (err) {
     console.error("DB fetch error:", err);

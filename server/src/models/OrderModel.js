@@ -26,38 +26,38 @@ const orderSchema = new mongoose.Schema(
         sellerId: { type: mongoose.Schema.ObjectId, ref: "User" },
       },
     ],
-    paymentId: {
-      type: String,
-      default: "",
-    },
-    payment_status: {
-      type: String,
-      default: "",
-    },
+    paymentId: { type: String, default: "" },
+    payment_status: { type: String, default: "" },
     isPaymentMarked: { type: Boolean, default: false },
     isConfirmedBySeller: { type: Boolean, default: false },
     delivery_address: {
       type: mongoose.Schema.ObjectId,
       ref: "address",
     },
-    subTotalAmt: {
-      type: Number,
-      default: 0,
-    },
-    totalAmt: {
-      type: Number,
-      default: 0,
-    },
-    invoice_receipt: {
+    subTotalAmt: { type: Number, default: 0 },
+    totalAmt: { type: Number, default: 0 },
+    invoice_receipt: { type: String, default: "" },
+
+    // 🟢 NEW FIELDS
+    paymentMethod: {
       type: String,
-      default: "",
+      enum: ["COD", "Manual UPI", "Razorpay"],
+      default: "Manual UPI",
     },
+    status: {
+      type: String,
+      enum: [
+        "Pending COD Confirmation",
+        "Pending Seller Confirmation",
+        "Completed",
+        "Cancelled (timeout)",
+      ],
+      default: "Pending Seller Confirmation",
+    },
+    reservedUntil: { type: Date },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
 const OrderModel = mongoose.model("order", orderSchema);
-
 export default OrderModel;

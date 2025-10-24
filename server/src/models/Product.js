@@ -12,6 +12,11 @@ const productSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
+  status: {
+    type: String,
+    enum: ["Available", "Reserved", "Sold"],
+    default: "Available",
+  },
 });
 
 export default mongoose.model("Product", productSchema);
